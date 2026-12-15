@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="glassHigh" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.44"/>
+    </linearGradient>
+    <linearGradient id="glassMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="glassLow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.74"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#neonGlow)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 3 iconic luminous orbs (triad crown) -->
+    <circle cx="256" cy="94" r="17" fill="url(#glassHigh)"/>
+    <circle cx="156" cy="136" r="16" fill="url(#glassHigh)"/>
+    <circle cx="356" cy="136" r="16" fill="url(#glassHigh)"/>
+
+    <!-- Central blooming calyx -->
+    <path d="M 256,168 C 242,150 226,134 214,124 C 232,126 246,134 256,146 C 266,134 280,126 298,124 C 286,134 270,150 256,168 Z" fill="url(#glassHigh)"/>
+
+    <!-- 4 stacked frosted-glass column rings -->
+    <rect x="222" y="184" width="68" height="22" rx="11" fill="url(#glassMid)"/>
+    <rect x="222" y="228" width="68" height="22" rx="11" fill="url(#glassMid)"/>
+    <rect x="222" y="272" width="68" height="22" rx="11" fill="url(#glassMid)"/>
+    <rect x="222" y="316" width="68" height="22" rx="11" fill="url(#glassMid)"/>
+
+    <!-- Symmetrical flanking S-curved frosted-glass branches -->
+    <path d="M 156,178 C 140,164 122,156 106,154 C 124,172 138,192 142,216 C 110,236 92,272 98,314 C 104,352 134,378 186,382 C 150,368 128,344 124,312 C 120,280 138,252 170,238 C 172,212 184,186 202,164 C 186,166 170,170 156,178 Z" fill="url(#glassHigh)"/>
+    <path d="M 356,178 C 372,164 390,156 406,154 C 388,172 374,192 370,216 C 402,236 420,272 414,314 C 408,352 378,378 326,382 C 362,368 384,344 388,312 C 392,280 374,252 342,238 C 340,212 328,186 310,164 C 326,166 342,170 356,178 Z" fill="url(#glassHigh)"/>
+
+    <!-- Symmetric pedestal base -->
+    <path d="M 176,396 C 198,392 222,380 242,362 L 270,362 C 290,380 314,392 336,396 C 324,414 296,426 256,426 C 216,426 188,414 176,396 Z" fill="url(#glassLow)"/>
+  </g>
+</svg>

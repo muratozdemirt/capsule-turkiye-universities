@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="glassHigh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#09090B" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="glassLow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#18181B" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.90"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#neonGlow)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Upper interlocking frosted-glass facet -->
+    <path d="M 256.00,72.00 L 78.00,250.00 L 156.23,250.00 A 78.00,78.00 0 0 0 311.77,262.00 L 188.20,262.00 A 90.00,90.00 0 0 1 367.80,250.00 L 434.00,250.00 Z" fill="url(#glassHigh)"/>
+    <!-- Lower interlocking frosted-glass facet (exact 180-deg rotational twin) -->
+    <path d="M 256.00,440.00 L 434.00,262.00 L 355.77,262.00 A 78.00,78.00 0 0 0 200.23,250.00 L 323.80,250.00 A 90.00,90.00 0 0 1 144.20,262.00 L 78.00,262.00 Z" fill="url(#glassLow)"/>
+  </g>
+</svg>

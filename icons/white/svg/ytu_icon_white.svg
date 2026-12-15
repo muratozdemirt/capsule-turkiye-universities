@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="glassStrong" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="glassSoft" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.74"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.0" result="blur"/>
+      <feComponentTransfer in="blur" result="softBlur">
+        <feFuncA type="linear" slope="0.80"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="softBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#neonGlow)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 165.87 295.21 L 138.27 294.25 L 207.45 240.23 L 203.08 225.00 L 178.36 225.86 L 179.92 231.28 L 71.50 315.95 L 159.05 318.99 Z" fill="url(#glassSoft)" fill-rule="evenodd" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 183.24 155.85 L 256.00 204.95 L 269.13 196.09 L 260.67 172.85 L 256.00 176.00 L 141.97 99.05 L 166.14 183.26 L 190.86 182.40 Z" fill="url(#glassSoft)" fill-rule="evenodd" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 256.00 450.00 L 285.95 367.67 L 265.44 353.83 L 256.00 379.79 L 226.00 297.30 L 210.17 296.75 L 203.34 320.53 L 208.98 320.72 Z" fill="url(#glassSoft)" fill-rule="evenodd" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 371.46 262.03 L 351.96 277.25 L 373.73 294.25 L 286.00 297.30 L 280.59 312.18 L 301.10 326.02 L 303.02 320.72 L 440.50 315.95 Z" fill="url(#glassSoft)" fill-rule="evenodd" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 305.87 171.30 L 328.76 155.85 L 304.55 240.23 L 317.03 249.97 L 336.53 234.75 L 332.08 231.28 L 370.03 99.05 L 297.41 148.06 Z" fill="url(#glassSoft)" fill-rule="evenodd" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 206.13 340.70 L 183.24 356.15 L 207.45 271.77 L 194.97 262.03 L 175.47 277.25 L 179.92 280.72 L 141.97 412.95 L 214.59 363.94 Z" fill="url(#glassStrong)" fill-rule="evenodd" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 226.00 214.70 L 231.41 199.82 L 210.90 185.98 L 208.98 191.28 L 71.50 196.05 L 140.54 249.97 L 160.04 234.75 L 138.27 217.75 Z" fill="url(#glassStrong)" fill-rule="evenodd" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 256.00 132.21 L 286.00 214.70 L 301.83 215.25 L 308.66 191.47 L 303.02 191.28 L 256.00 62.00 L 226.05 144.33 L 246.56 158.17 Z" fill="url(#glassStrong)" fill-rule="evenodd" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 345.86 328.74 L 321.14 329.60 L 328.76 356.15 L 256.00 307.05 L 242.87 315.91 L 251.33 339.15 L 256.00 336.00 L 370.03 412.95 Z" fill="url(#glassStrong)" fill-rule="evenodd" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 346.13 216.79 L 373.73 217.75 L 304.55 271.77 L 308.92 287.00 L 333.64 286.14 L 332.08 280.72 L 440.50 196.05 L 352.95 193.01 Z" fill="url(#glassStrong)" fill-rule="evenodd" stroke="url(#rimStroke)" stroke-width="2.6"/>
+  </g>
+</svg>

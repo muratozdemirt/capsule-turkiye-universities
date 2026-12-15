@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="glassHigh" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.12"/>
+      <stop offset="55%" stop-color="#09090B" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="glassMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="glassSubtle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#18181B" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.90"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#neonGlow)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 1. Left outer crescent (stronger frosted glass) -->
+    <path d="M 251.15,94.61 A 164,164 0 1 0 251.15,417.39 A 166,166 0 0 1 251.15,94.61 Z" fill="url(#glassHigh)"/>
+    <!-- 2. Inner circle left half (subtle frosted glass) -->
+    <path d="M 249.00,109.63 A 152.00,152.00 0 0 0 249.00,402.37 Z" fill="url(#glassSubtle)"/>
+    <!-- 3. Inner circle right half (stronger frosted glass) -->
+    <path d="M 263.00,109.63 A 152.00,152.00 0 0 1 263.00,402.37 Z" fill="url(#glassMid)"/>
+    <!-- 4. Right outer crescent (subtle frosted glass) -->
+    <path d="M 260.85,94.61 A 164,164 0 1 1 260.85,417.39 A 166,166 0 0 0 260.85,94.61 Z" fill="url(#glassSubtle)"/>
+  </g>
+</svg>

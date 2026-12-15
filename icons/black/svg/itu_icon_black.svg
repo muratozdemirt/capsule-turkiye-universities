@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="glassHigh" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.07"/>
+      <stop offset="55%" stop-color="#09090B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="glassMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="glassLow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#18181B" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.90"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#neonGlow)" transform="translate(0, 6)">
+    <!-- Twin minimalist angled antennae (2.8px rounded stroke) -->
+    <g fill="none" stroke="url(#rimStroke)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 150,204 C 138,186 120,178 98,182"/>
+      <path d="M 164,194 C 158,172 146,158 128,154"/>
+    </g>
+    <circle cx="98" cy="182" r="3.0" fill="#09090B" fill-opacity="0.95"/>
+    <circle cx="128" cy="154" r="3.0" fill="#09090B" fill-opacity="0.95"/>
+
+    <!-- 1. Head (clean rounded frosted-glass facet) -->
+    <path d="M 152,216
+             C 168,200 192,204 198,224
+             C 202,240 188,258 168,260
+             C 148,262 138,232 152,216 Z"
+          fill="url(#glassMid)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 2. Thorax (sleek oval connecting core) -->
+    <path d="M 212,232
+             C 228,222 252,232 258,254
+             C 262,274 246,294 226,294
+             C 206,294 196,244 212,232 Z"
+          fill="url(#glassLow)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 3. Upper Forewing (sweeping aerodynamic glass sail) -->
+    <path d="M 226,214
+             C 234,148 274,94 334,72
+             C 348,114 334,162 292,194
+             C 272,208 248,216 226,214 Z"
+          fill="url(#glassHigh)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 4. Lower Hindwing (harmonious parallel glass sail) -->
+    <path d="M 262,232
+             C 296,198 346,164 402,150
+             C 406,192 380,236 332,254
+             C 306,262 280,256 262,232 Z"
+          fill="url(#glassHigh)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 5. Abdomen Segment 1 (upper curved glass band) -->
+    <path d="M 266,274
+             C 298,266 326,274 344,294
+             C 326,314 294,326 258,324
+             C 254,306 258,288 266,274 Z"
+          fill="url(#glassMid)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 6. Abdomen Segment 2 (middle curved glass band) -->
+    <path d="M 262,338
+             C 298,340 330,328 350,308
+             C 358,332 346,356 320,372
+             C 294,378 272,364 262,338 Z"
+          fill="url(#glassLow)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 7. Abdomen Tail / Stinger Tip (sleek tapered glass point) -->
+    <path d="M 284,384
+             C 306,386 328,378 344,366
+             C 344,394 330,418 308,432
+             C 294,418 286,402 284,384 Z"
+          fill="url(#glassHigh)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="glassStrong" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="glassSoft" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="glassMid" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.74"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.0" result="blur"/>
+      <feComponentTransfer in="blur" result="softBlur">
+        <feFuncA type="linear" slope="0.80"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="softBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#neonGlow)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 132.0 152.0 C 164.0 138.0, 200.0 124.0, 234.0 112.0 C 220.0 154.0, 210.0 210.0, 208.0 278.0 C 206.0 340.0, 212.0 392.0, 216.0 434.0 C 216.5 438.5, 208.5 439.5, 206.5 434.5 C 188.0 382.0, 174.0 326.0, 174.0 264.0 C 174.0 218.0, 180.0 184.0, 184.0 162.0 C 185.5 153.0, 178.0 148.0, 166.0 150.0 C 152.0 152.5, 138.0 155.5, 132.0 152.0 Z" fill="url(#glassStrong)" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 244.0 104.0 C 268.0 94.0, 294.0 84.0, 316.0 78.0 C 294.0 104.0, 270.0 132.0, 248.0 164.0 C 242.0 172.0, 232.0 169.0, 234.0 158.0 C 237.0 139.0, 240.0 121.0, 244.0 104.0 Z" fill="url(#glassMid)" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 222.0 266.0 C 256.0 244.0, 312.0 246.0, 358.0 282.0 C 365.0 287.5, 367.0 293.0, 364.0 302.0 C 348.0 348.0, 330.0 394.0, 310.0 434.5 C 308.0 439.0, 300.0 437.5, 301.5 432.5 C 314.0 388.0, 326.0 344.0, 334.0 306.0 C 300.0 282.0, 256.0 280.0, 222.0 298.0 C 219.5 288.0, 219.5 276.0, 222.0 266.0 Z" fill="url(#glassSoft)" stroke="url(#rimStroke)" stroke-width="2.6"/>
+  </g>
+</svg>

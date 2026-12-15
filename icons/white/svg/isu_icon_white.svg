@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="glassStrong" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="glassSoft" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="glassOrb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+    </radialGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.74"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.0" result="blur"/>
+      <feComponentTransfer in="blur" result="softBlur">
+        <feFuncA type="linear" slope="0.80"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="softBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#neonGlow)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 88.00 202.00 L 88.00 378.00 A 16.00 16.00 0 0 0 120.00 378.00 L 120.00 202.00 A 16.00 16.00 0 0 0 88.00 202.00 Z" fill="url(#glassSoft)" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 260.98 217.83 A 60.00 60.00 0 1 0 208.00 306.00 A 28.00 28.00 0 1 1 183.28 347.15 A 16.00 16.00 0 0 0 155.02 362.17 A 60.00 60.00 0 1 0 208.00 274.00 A 28.00 28.00 0 1 1 232.72 232.85 A 16.00 16.00 0 0 0 260.98 217.83 Z" fill="url(#glassStrong)" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 296.00 202.00 L 296.00 330.00 A 64.00 64.00 0 0 0 424.00 330.00 L 424.00 202.00 A 16.00 16.00 0 0 0 392.00 202.00 L 392.00 330.00 A 32.00 32.00 0 0 1 328.00 330.00 L 328.00 202.00 A 16.00 16.00 0 0 0 296.00 202.00 Z" fill="url(#glassSoft)" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <circle cx="104.00" cy="146.00" r="14.50" fill="url(#glassOrb)" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <circle cx="330.00" cy="146.00" r="14.50" fill="url(#glassOrb)" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <circle cx="390.00" cy="146.00" r="14.50" fill="url(#glassOrb)" stroke="url(#rimStroke)" stroke-width="2.6"/>
+    <path d="M 96.0 422.0 L 416.0 422.0 A 6.0 6.0 0 0 1 416.0 434.0 L 96.0 434.0 A 6.0 6.0 0 0 1 96.0 422.0 Z" fill="url(#glassSoft)" stroke="url(#rimStroke)" stroke-width="2.6"/>
+  </g>
+</svg>

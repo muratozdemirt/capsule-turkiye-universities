@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="glassHigh" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.07"/>
+      <stop offset="55%" stop-color="#09090B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="glassMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="glassLow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#18181B" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.90"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#neonGlow)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Outer segmented frosted-glass orbital ring (nod to circular seal) -->
+    <path d="M 430.73,289.96 A 178.00,178.00 0 0 1 289.96,430.73 L 287.29,416.99 A 164.00,164.00 0 0 0 416.99,287.29 Z" fill="url(#glassLow)"/>
+    <path d="M 222.04,430.73 A 178.00,178.00 0 0 1 81.27,289.96 L 95.01,287.29 A 164.00,164.00 0 0 0 224.71,416.99 Z" fill="url(#glassLow)"/>
+    <path d="M 81.27,222.04 A 178.00,178.00 0 0 1 222.04,81.27 L 224.71,95.01 A 164.00,164.00 0 0 0 95.01,224.71 Z" fill="url(#glassLow)"/>
+    <path d="M 289.96,81.27 A 178.00,178.00 0 0 1 430.73,222.04 L 416.99,224.71 A 164.00,164.00 0 0 0 287.29,95.01 Z" fill="url(#glassLow)"/>
+    <!-- 4 cardinal architectural glass blades -->
+    <path d="M 298.00,244.50 L 390.00,244.50 L 414.00,251.50 L 458.00,256.00 L 414.00,260.50 L 390.00,267.50 L 298.00,267.50 Z" fill="url(#glassHigh)"/>
+    <path d="M 267.50,298.00 L 267.50,390.00 L 260.50,414.00 L 256.00,458.00 L 251.50,414.00 L 244.50,390.00 L 244.50,298.00 Z" fill="url(#glassHigh)"/>
+    <path d="M 214.00,267.50 L 122.00,267.50 L 98.00,260.50 L 54.00,256.00 L 98.00,251.50 L 122.00,244.50 L 214.00,244.50 Z" fill="url(#glassHigh)"/>
+    <path d="M 244.50,214.00 L 244.50,122.00 L 251.50,98.00 L 256.00,54.00 L 260.50,98.00 L 267.50,122.00 L 267.50,214.00 Z" fill="url(#glassHigh)"/>
+    <!-- 4 diagonal tapered glass rays -->
+    <path d="M 292.77,292.77 L 317.87,304.44 L 341.21,332.01 L 359.24,359.24 L 332.01,341.21 L 304.44,317.87 Z" fill="url(#glassMid)"/>
+    <path d="M 219.23,292.77 L 207.56,317.87 L 179.99,341.21 L 152.76,359.24 L 170.79,332.01 L 194.13,304.44 Z" fill="url(#glassMid)"/>
+    <path d="M 219.23,219.23 L 194.13,207.56 L 170.79,179.99 L 152.76,152.76 L 179.99,170.79 L 207.56,194.13 Z" fill="url(#glassMid)"/>
+    <path d="M 292.77,219.23 L 304.44,194.13 L 332.01,170.79 L 359.24,152.76 L 341.21,179.99 L 317.87,207.56 Z" fill="url(#glassMid)"/>
+  </g>
+</svg>

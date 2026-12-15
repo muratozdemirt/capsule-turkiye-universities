@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="glassHigh" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.44"/>
+    </linearGradient>
+    <linearGradient id="glassMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="glassLow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.74"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="discClip">
+      <circle cx="256" cy="266" r="102"/>
+    </clipPath>
+  </defs>
+  <g filter="url(#neonGlow)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 7 symmetric geometric solar rays around upper arc -->
+    <path d="M 138.62,241.05 L 113.17,245.35 L 93.63,231.49 L 117.12,226.77 Z" fill="url(#glassHigh)"/>
+    <path d="M 161.44,192.12 L 136.68,184.83 L 118.89,158.87 L 148.38,169.86 Z" fill="url(#glassHigh)"/>
+    <path d="M 203.40,158.14 L 184.34,140.74 L 179.72,109.61 L 201.41,132.41 Z" fill="url(#glassHigh)"/>
+    <path d="M 256.00,146.00 L 246.50,122.00 L 256.00,84.00 L 265.50,122.00 Z" fill="url(#glassHigh)"/>
+    <path d="M 308.60,158.14 L 310.59,132.41 L 332.28,109.61 L 327.66,140.74 Z" fill="url(#glassHigh)"/>
+    <path d="M 350.56,192.12 L 363.62,169.86 L 393.11,158.87 L 375.32,184.83 Z" fill="url(#glassHigh)"/>
+    <path d="M 373.38,241.05 L 394.88,226.77 L 418.37,231.49 L 398.83,245.35 Z" fill="url(#glassHigh)"/>
+    <!-- Central Hittite solar disc (frosted glass) -->
+    <circle cx="256" cy="266" r="102" fill="url(#glassLow)"/>
+    <!-- Minimalist geometric lattice inside lower/mid disc -->
+    <g clip-path="url(#discClip)" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="2.2" fill="none">
+      <line x1="150" y1="268" x2="362" y2="268"/>
+      <line x1="150" y1="316" x2="362" y2="316"/>
+      <line x1="176" y1="268" x2="256" y2="368"/>
+      <line x1="256" y1="268" x2="336" y2="368"/>
+      <line x1="336" y1="268" x2="256" y2="368"/>
+      <line x1="256" y1="268" x2="176" y2="368"/>
+    </g>
+    <!-- 3 iconic hanging solar medallions -->
+    <circle cx="210.0" cy="232.0" r="16.0" fill="url(#glassMid)"/>
+    <circle cx="256.0" cy="214.0" r="16.0" fill="url(#glassMid)"/>
+    <circle cx="302.0" cy="232.0" r="16.0" fill="url(#glassMid)"/>
+    <!-- Iconic curved double-horn cradle pedestal -->
+    <path d="M 110,308 C 112,356 146,386 218,392 L 204,424 L 308,424 L 294,392 C 366,386 400,356 402,308 C 392,312 384,320 382,332 C 374,362 342,376 256,378 C 170,376 138,362 130,332 C 128,320 120,312 110,308 Z" fill="url(#glassHigh)"/>
+  </g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="glassHigh" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="glassMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="glassLow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.74"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#neonGlow)" transform="translate(-7, 4)">
+    <!-- Twin antennae: parallel curvature, uniform 2.8px stroke -->
+    <g fill="none" stroke="url(#rimStroke)" stroke-width="2.8" stroke-linecap="round">
+      <path d="M 154,230 C 149,198 135,174 114,158"/>
+      <path d="M 164,228 C 166,196 160,170 148,148"/>
+    </g>
+    <circle cx="114" cy="158" r="3.0" fill="#FFFFFF" fill-opacity="0.95"/>
+    <circle cx="148" cy="148" r="3.0" fill="#FFFFFF" fill-opacity="0.95"/>
+
+    <!-- Tapered teardrop body crescent -->
+    <path d="M 153,248
+             Q 159,236 166,248
+             C 162,298 164,348 176,392
+             C 150,350 143,296 153,248 Z"
+          fill="url(#glassLow)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 1. Primary Upper Wing -->
+    <path d="M 178,228
+             C 202,158 256,96 332,64
+             C 304,114 282,154 268,184
+             C 236,194 204,209 178,228 Z"
+          fill="url(#glassHigh)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 2. Secondary Upper-Outer Wing -->
+    <path d="M 184,242
+             C 244,198 324,166 414,154
+             C 364,184 324,208 296,228
+             C 258,224 218,230 184,242 Z"
+          fill="url(#glassHigh)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 3. Center Core Glass Wing (pure minimalist, star removed) -->
+    <path d="M 184,258
+             C 226,242 274,240 316,252
+             C 296,278 296,308 312,334
+             C 266,328 218,300 184,258 Z"
+          fill="url(#glassMid)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 4. Lower Outer Swept Tail Wing -->
+    <path d="M 184,276
+             C 216,314 256,340 304,354
+             C 326,382 358,412 396,436
+             C 334,414 276,380 230,338
+             C 210,320 194,298 184,276 Z"
+          fill="url(#glassLow)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- 5. Lower Inner Accent Blade -->
+    <path d="M 175,288
+             C 186,336 210,382 246,422
+             C 228,388 216,360 210,338
+             C 196,322 184,306 175,288 Z"
+          fill="url(#glassLow)" stroke="url(#rimStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+</svg>
