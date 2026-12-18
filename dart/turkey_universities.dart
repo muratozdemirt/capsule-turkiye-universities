@@ -2,6 +2,9 @@
 // çoklu kampüs geofence koordinatları ve kurumsal kimlik renk paletleri.
 // 13 pilot üniversite teması + Gebze Teknik Üniversitesi (GTÜ) özel entegrasyonu.
 import 'dart:math' as math;
+
+import 'campus_boundaries.dart';
+
 // Pure Dart — zero Flutter dependency required.
 
 enum UniversityType { devlet, vakif, vakifMyo }
@@ -3702,7 +3705,53 @@ double _haversineMeters(double lat1, double lng1, double lat2, double lng2) {
   return 2 * r * math.atan2(math.sqrt(a), math.sqrt(1 - a));
 }
 
+/// v7.1.3: kampüs anahtarı (`id#sıra`) → üniversite + kampüs.
+final Map<String, (TurkishUniversity, UniversityCampus)> _campusByKey =
+    <String, (TurkishUniversity, UniversityCampus)>{
+      for (final TurkishUniversity u in kTurkishUniversities)
+        for (int i = 0; i < u.campuses.length; i++)
+          '${u.id}#$i': (u, u.campuses[i]),
+    };
+
+/// v7.1.3: sınırı olmayan kampüsler için (merkez + yarıçap) ızgara dizini.
+/// Sınırlar yüklenince bir kez yeniden kurulur.
+Map<int, List<(TurkishUniversity, UniversityCampus)>>? _radiusGrid;
+bool _radiusGridWithShapes = false;
+
+Map<int, List<(TurkishUniversity, UniversityCampus)>> _radiusIndex() {
+  final CampusBoundaries b = CampusBoundaries.instance;
+  if (_radiusGrid != null && _radiusGridWithShapes == b.isLoaded) {
+    return _radiusGrid!;
+  }
+  final Map<int, List<(TurkishUniversity, UniversityCampus)>> grid =
+      <int, List<(TurkishUniversity, UniversityCampus)>>{};
+  for (final TurkishUniversity u in kTurkishUniversities) {
+    for (int i = 0; i < u.campuses.length; i++) {
+      if (b.hasShape(u.id, i)) continue;
+      final UniversityCampus cp = u.campuses[i];
+      final double dLat = cp.radiusMeters / 111320.0;
+      final double dLng =
+          cp.radiusMeters /
+          (111320.0 * math.cos(cp.latitude * math.pi / 180.0).abs());
+      for (final int cell in campusCellsForBox(
+        cp.latitude - dLat,
+        cp.latitude + dLat,
+        cp.longitude - dLng,
+        cp.longitude + dLng,
+      )) {
+        (grid[cell] ??= <(TurkishUniversity, UniversityCampus)>[]).add((u, cp));
+      }
+    }
+  }
+  _radiusGridWithShapes = b.isLoaded;
+  return _radiusGrid = grid;
+}
+
 /// Verilen konum Türkiye'deki 208 üniversitenin herhangi bir kampüsünün içindeyse döner.
+///
+/// v7.1.3: önce gerçek kampüs sınırı (OpenStreetMap çokgeni), bulunamayan kampüslerde eski
+/// merkez + yarıçap. İkisi de ızgara dizininden gelir; bütün kampüsler tek tek dolaşılmaz
+/// (ayrıntı: campus_boundaries.dart).
 ///
 /// [preferredUniversityId]: Ortak/çakışan kampüslerde (örn. Boğaziçi ve Marmara'nın
 /// paylaştığı Anadolu Hisarı Kampüsü) kullanıcının kendi okulu eşleşiyorsa önceliklidir;
@@ -3723,35 +3772,58 @@ CampusHit? detectTurkishCampus(
   final String? pref = preferredUniversityId?.trim();
   CampusHit? preferredBest;
   CampusHit? best;
-  for (final TurkishUniversity u in kTurkishUniversities) {
-    for (final UniversityCampus cp in u.campuses) {
-      // Kabaca ~2.5 km dışındakileri trigonometriye sokmadan ele.
-      if ((cp.latitude - latitude).abs() > 0.03 ||
-          (cp.longitude - longitude).abs() > 0.035) {
-        continue;
-      }
-      final double dist = _haversineMeters(
-        latitude,
-        longitude,
-        cp.latitude,
-        cp.longitude,
-      );
-      if (dist <= cp.radiusMeters) {
-        final CampusHit hit = CampusHit(
-          university: u,
-          campus: cp,
-          distanceMeters: dist,
-        );
-        if (pref != null && pref.isNotEmpty && u.id == pref) {
-          if (preferredBest == null || dist < preferredBest.distanceMeters) {
-            preferredBest = hit;
-          }
-        }
-        if (best == null || dist < best.distanceMeters) {
-          best = hit;
-        }
+  void consider(TurkishUniversity u, UniversityCampus cp, double dist) {
+    final CampusHit hit = CampusHit(
+      university: u,
+      campus: cp,
+      distanceMeters: dist,
+    );
+    if (pref != null && pref.isNotEmpty && u.id == pref) {
+      if (preferredBest == null || dist < preferredBest!.distanceMeters) {
+        preferredBest = hit;
       }
     }
+    if (best == null || dist < best!.distanceMeters) best = hit;
+  }
+
+  // 1) Gerçek sınır: hücredeki adaylar → kutu → dilim (binary search) → ışın testi.
+  final CampusBoundaries boundaries = CampusBoundaries.instance;
+  if (boundaries.isLoaded) {
+    for (final CampusShape shape in boundaries.candidatesAt(
+      latitude,
+      longitude,
+    )) {
+      if (!shape.contains(latitude, longitude)) continue;
+      final (TurkishUniversity, UniversityCampus)? ref =
+          _campusByKey[shape.key];
+      if (ref == null) continue;
+      consider(
+        ref.$1,
+        ref.$2,
+        _haversineMeters(
+          latitude,
+          longitude,
+          ref.$2.latitude,
+          ref.$2.longitude,
+        ),
+      );
+    }
+    if (best != null) return preferredBest ?? best;
+  }
+
+  // 2) Sınırı olmayan kampüsler: merkez + yarıçap (yine yalnız bu hücredekiler).
+  final List<(TurkishUniversity, UniversityCampus)> near =
+      _radiusIndex()[campusCellKey(latitude, longitude)] ??
+      const <(TurkishUniversity, UniversityCampus)>[];
+  for (final (TurkishUniversity, UniversityCampus) e in near) {
+    final UniversityCampus cp = e.$2;
+    final double dist = _haversineMeters(
+      latitude,
+      longitude,
+      cp.latitude,
+      cp.longitude,
+    );
+    if (dist <= cp.radiusMeters) consider(e.$1, cp, dist);
   }
   return preferredBest ?? best;
 }
